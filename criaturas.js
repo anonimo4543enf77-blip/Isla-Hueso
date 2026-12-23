@@ -1,44 +1,44 @@
 // Críptidos: ficha de cada uno y su cuerpo articulado. El frente es +z.
 const BICHOS = {
-  chupacabras: { n: 'Chupacabras', num: 2, vidas: 2, vel: 5, dano: 9, golpe: 12, r: .45, alto: 1.2, voz: [210, 47],
+  chupacabras: { n: 'Chupacabras', num: 2, vidas: 4, vel: 5, dano: 9, golpe: 12, r: .45, alto: 1.2, voz: [210, 47],
     pista: 'Vienen en pareja, corren agachados y buscan la puerta. Cualquier estaca los frena.', ficha: 'Se habló de él por primera vez en Puerto Rico, en 1995. Púas en el lomo y colmillos para vaciar al ganado. En la isla caza en pareja.' },
-  polilla: { n: 'Hombre Polilla', num: 1, vidas: 4, vel: 5.2, dano: 16, golpe: 16, r: .6, alto: 2.1, vuela: 1, entra: 'techo', voz: [320, 19],
+  polilla: { n: 'Hombre Polilla', num: 1, vidas: 8, vel: 5.2, dano: 16, golpe: 16, r: .6, alto: 2.1, vuela: 1, entra: 'techo', voz: [320, 19],
     pista: 'La luz lo llama. Sin fuego ni linterna solo dará vueltas. Con luz, irá al techo.', ficha: 'Visto en Point Pleasant, Virginia Occidental, desde 1966. Si no hay ninguna luz encendida, no sabe dónde estás.' },
-  piegrande: { n: 'Pie Grande', num: 1, vidas: 9, vel: 3, dano: 28, golpe: 38, r: .8, alto: 2.6, voz: [70, 23], tira: 1,
+  piegrande: { n: 'Pie Grande', num: 1, vidas: 18, vel: 3, dano: 28, golpe: 38, r: .8, alto: 2.6, voz: [70, 23], tira: 1,
     pista: 'Lento, enorme. Golpea como un tronco y lanza piedras. Pon cepos y estacas en su camino.', ficha: 'El gigante peludo de los bosques de Norteamérica. Lanza piedras si estás a la vista y destroza la madera con dos golpes.' },
-  dover: { n: 'Demonio de Dover', num: 3, vidas: 1, vel: 6.8, dano: 13, golpe: 10, r: .35, alto: 1.2, voz: [520, 61], timido: 1,
+  dover: { n: 'Demonio de Dover', num: 3, vidas: 2, vel: 6.8, dano: 13, golpe: 10, r: .35, alto: 1.2, voz: [520, 61], timido: 1,
     pista: 'Son tres. No se mueven mientras los miras. No les des la espalda.', ficha: 'Cabeza enorme, ojos naranjas, sin boca. Visto dos noches en Dover, Massachusetts, en 1977. Aquí se queda quieto cuando lo miras.' },
-  jersey: { n: 'Diablo de Jersey', num: 1, vidas: 6, vel: 6, dano: 20, golpe: 24, r: .6, alto: 2.2, vuela: 1, entra: 'techo', voz: [380, 37], odiaLuz: 1,
+  jersey: { n: 'Diablo de Jersey', num: 1, vidas: 12, vel: 6, dano: 20, golpe: 24, r: .6, alto: 2.2, vuela: 1, entra: 'techo', voz: [380, 37], odiaLuz: 1,
     pista: 'Vuela sobre tus estacas y baja por el techo. Apúntale con la linterna: no lo soporta. Una red colgada lo derriba.', ficha: 'Cabeza de caballo, alas y pezuñas. La leyenda de los Pine Barrens, en Nueva Jersey, tiene casi tres siglos. Huye del haz de la linterna.' },
-  invunche: { n: 'Invunche', num: 1, vidas: 9, vel: 3.6, dano: 22, golpe: 26, r: .6, alto: 1.5, entra: 'vent', voz: [120, 29], sinLazo: 1, debil: 'fuego',
+  invunche: { n: 'Invunche', num: 1, vidas: 18, vel: 3.6, dano: 22, golpe: 26, r: .6, alto: 1.5, entra: 'vent', voz: [120, 29], sinLazo: 1, debil: 'fuego',
     pista: 'Camina torcido sobre tres extremidades y ninguna trampa lo sujeta. Entra por las ventanas. Quémalo.', ficha: 'El guardián de la cueva de los brujos en la mitología de Chiloé, con una pierna pegada a la nuca. El fuego le hace el triple de daño.' },
-  flatwoods: { n: 'Monstruo de Flatwoods', num: 1, vidas: 7, vel: 1.9, dano: 14, golpe: 20, r: .7, alto: 3, flota: 1, gas: 1, voz: [900, 7], debil: 'lanza',
+  flatwoods: { n: 'Monstruo de Flatwoods', num: 1, vidas: 14, vel: 1.9, dano: 14, golpe: 20, r: .7, alto: 3, flota: 1, gas: 1, voz: [900, 7], debil: 'lanza',
     pista: 'Flota, no pisa nada. Su niebla atraviesa las paredes: no te quedes quieto dentro. La lanza lo parte.', ficha: 'Descrito en Flatwoods, Virginia Occidental, en 1952: tres metros, rostro rojo y un olor que enfermaba. Mantén distancia y usa la lanza.' },
-  peuchen: { n: 'Peuchén', num: 1, vidas: 6, vel: 5, dano: 18, golpe: 22, r: .5, alto: 1.6, vuela: 1, entra: 'vent', voz: [260, 11], mirada: 1,
+  peuchen: { n: 'Peuchén', num: 1, vidas: 12, vel: 5, dano: 18, golpe: 22, r: .5, alto: 1.6, vuela: 1, entra: 'vent', voz: [260, 11], mirada: 1,
     pista: 'La serpiente que vuela. Si la miras, te paraliza y te vacía la cabeza. Escúchala y golpea de reojo. Las redes la derriban.', ficha: 'Serpiente voladora de la mitología mapuche; su mirada paraliza. No la mantengas en el centro de tu vista.' },
-  wendigo: { n: 'Wendigo', num: 1, vidas: 12, vel: 5.6, dano: 27, golpe: 34, r: .6, alto: 2.8, voz: [150, 41], temeFuego: 1, imita: 1,
+  wendigo: { n: 'Wendigo', num: 1, vidas: 24, vel: 5.6, dano: 27, golpe: 34, r: .6, alto: 2.8, voz: [150, 41], temeFuego: 1, imita: 1,
     pista: 'Te llamará con voz humana. No salgas. Rodea la cabaña de antorchas: no cruza el fuego sin pagar por ello.', ficha: 'El espíritu del hambre de los pueblos algonquinos. Imita voces para sacarte. Evita las antorchas encendidas.' },
-  dueno: { n: 'El Dueño', num: 1, vidas: 20, vel: 2.7, dano: 34, golpe: 48, r: 1.1, alto: 4.6, voz: [45, 13], debil: 'fuego', sinLazo: 1,
+  dueno: { n: 'El Dueño', num: 1, vidas: 40, vel: 2.7, dano: 34, golpe: 48, r: 1.1, alto: 4.6, voz: [45, 13], debil: 'fuego', sinLazo: 1,
     pista: 'La última marca del círculo de piedra. Usa todo lo que tengas.', ficha: 'No está en ningún libro. La isla tiene raíces, y esta noche se levantaron.' },
-  chonchon: { n: 'Chonchón', num: 3, vidas: 1, vel: 5.4, dano: 9, golpe: 11, r: .4, alto: 1, vuela: 1, entra: 'techo', voz: [640, 9], tue: 1,
+  chonchon: { n: 'Chonchón', num: 3, vidas: 2, vel: 5.4, dano: 9, golpe: 11, r: .4, alto: 1, vuela: 1, entra: 'techo', voz: [640, 9], tue: 1,
     pista: 'Tres cabezas que vuelan con las orejas. Primero se oye «tue, tue». Entran por el techo: cuelga redes o espéralas con el hacha.', ficha: 'Según la tradición mapuche, la cabeza de un brujo que se suelta de noche y vuela con sus orejas. Su canto anuncia desgracia y te baja la cordura.' },
-  cuero: { n: 'El Cuero', num: 1, vidas: 5, vel: 3.4, dano: 17, golpe: 14, r: .6, alto: .7, cuela: 6, entra: 'puerta', voz: [85, 17], sinLazo: 1, debil: 'fuego', frena: 1,
+  cuero: { n: 'El Cuero', num: 1, vidas: 10, vel: 3.4, dano: 17, golpe: 14, r: .6, alto: .7, cuela: 6, entra: 'puerta', voz: [85, 17], sinLazo: 1, debil: 'fuego', frena: 1,
     pista: 'Una piel que se arrastra. Pasa por debajo de la puerta aunque esté cerrada. Pon fuego o estacas justo a la entrada.', ficha: 'El Trelquehuecuvu de los lagos del sur de Chile: un cuero de vaca con ojos que envuelve a quien se acerca al agua. Si te toca, te deja lento.' },
-  llorona: { n: 'La Llorona', num: 1, vidas: 6, vel: 2.8, dano: 19, golpe: 16, r: .5, alto: 2.3, flota: 1, entra: 'puerta', llora: 1, voz: [480, 5], debil: 'fuego',
+  llorona: { n: 'La Llorona', num: 1, vidas: 12, vel: 2.8, dano: 19, golpe: 16, r: .5, alto: 2.3, flota: 1, entra: 'puerta', llora: 1, voz: [480, 5], debil: 'fuego',
     pista: 'Su llanto gasta la cabeza y se oye a través de las paredes. Golpeará la puerta hasta entrar. Junto al fuego no se escucha.', ficha: 'La mujer que llora de noche en las leyendas de toda Latinoamérica. Estar junto al hogar, una antorcha o un farol protege tu cordura de su llanto.' },
-  silbon: { n: 'El Silbón', num: 1, vidas: 7, vel: 4.4, dano: 22, golpe: 27, r: .5, alto: 3, voz: [130, 21], silba: 1,
+  silbon: { n: 'El Silbón', num: 1, vidas: 14, vel: 4.4, dano: 22, golpe: 27, r: .5, alto: 3, voz: [130, 21], silba: 1,
     pista: 'Si el silbido suena fuerte, está lejos. Si casi no se oye, lo tienes al lado.', ficha: 'Alma errante de los llanos de Venezuela y Colombia. Alto como un árbol, con sombrero y un saco de huesos al hombro. Su silbido engaña con la distancia.' },
-  mapinguari: { n: 'Mapinguarí', num: 1, vidas: 11, vel: 2.9, dano: 30, golpe: 40, r: .85, alto: 2.7, voz: [62, 27], hedor: 1, debil: 'fuego',
+  mapinguari: { n: 'Mapinguarí', num: 1, vidas: 22, vel: 2.9, dano: 30, golpe: 40, r: .85, alto: 2.7, voz: [62, 27], hedor: 1, debil: 'fuego',
     pista: 'Un ojo en la cara y una boca en la barriga. Su olor marea y te frena: no dejes que se acerque. El fuego le entra fácil.', ficha: 'Gigante de la Amazonía brasileña, peludo, de un solo ojo y con una segunda boca en el vientre. Cerca de él apenas puedes caminar.' },
-  rana: { n: 'Hombre Rana de Loveland', num: 3, vidas: 2, vel: 5.6, dano: 11, golpe: 11, r: .4, alto: 1.2, entra: 'vent', voz: [170, 38],
+  rana: { n: 'Hombre Rana de Loveland', num: 3, vidas: 4, vel: 5.6, dano: 11, golpe: 11, r: .4, alto: 1.2, entra: 'vent', voz: [170, 38],
     pista: 'Son tres y avanzan a saltos. Buscan las ventanas. Las estacas bajo cada una los frenan.', ficha: 'Vistos junto al río en Loveland, Ohio, desde 1955. Del tamaño de un niño, de pie en dos patas y con demasiados dientes.' },
-  fresno: { n: 'Caminante de Fresno', num: 2, vidas: 3, vel: 3.2, dano: 21, golpe: 20, r: .35, alto: 1.9, mudo: 1, voz: [30, 3],
+  fresno: { n: 'Caminante de Fresno', num: 2, vidas: 6, vel: 3.2, dano: 21, golpe: 20, r: .35, alto: 1.9, mudo: 1, voz: [30, 3],
     pista: 'No hacen ningún ruido. Ni pasos, ni voz. Cuelga latas o no sabrás que llegaron.', ficha: 'Dos piernas blancas y casi nada encima, grabadas por una cámara en Fresno, California. Lo peor es que no se escuchan.' },
-  buho: { n: 'Hombre Búho', num: 1, vidas: 5, vel: 6.2, dano: 21, golpe: 22, r: .6, alto: 2.2, vuela: 1, entra: 'techo', voz: [300, 13], espalda: 1,
+  buho: { n: 'Hombre Búho', num: 1, vidas: 10, vel: 6.2, dano: 21, golpe: 22, r: .6, alto: 2.2, vuela: 1, entra: 'techo', voz: [300, 13], espalda: 1,
     pista: 'Da vueltas arriba y ataca cuando le das la espalda. Mantenlo a la vista y espera a que baje.', ficha: 'Visto sobre la torre de la iglesia de Mawnan, en Cornualles, desde 1976. Mientras lo miras no se atreve a bajar.' },
-  gusano: { n: 'Gusano de la Muerte', num: 1, vidas: 8, vel: 4.2, dano: 24, golpe: 20, r: .55, alto: 1.4, cava: 1, cuela: 7, voz: [48, 31], sinLazo: 1, debil: 'fuego',
+  gusano: { n: 'Gusano de la Muerte', num: 1, vidas: 16, vel: 4.2, dano: 24, golpe: 20, r: .55, alto: 1.4, cava: 1, cuela: 7, voz: [48, 31], sinLazo: 1, debil: 'fuego',
     pista: 'Viene por debajo de la tierra: ni cercos ni trampas lo paran hasta que sale. Fíjate en la tierra que se mueve y golpéalo cuando asome.', ficha: 'El olgoi-khorkhoi del desierto de Gobi, en Mongolia. Bajo tierra no se le puede herir, y sale por el piso de la cabaña.' },
-  cabra: { n: 'Hombre Cabra', num: 1, vidas: 8, vel: 4, dano: 25, golpe: 44, r: .6, alto: 2.5, voz: [190, 33], embiste: 1,
+  cabra: { n: 'Hombre Cabra', num: 1, vidas: 16, vel: 4, dano: 25, golpe: 44, r: .6, alto: 2.5, voz: [190, 33], embiste: 1,
     pista: 'Embiste. Cuando baje la cabeza, hazte a un lado. Contra la puerta es peor que Pie Grande: refuérzala.', ficha: 'Mitad hombre, mitad cabra, de los bosques de Maryland. Toma impulso desde lejos y derriba lo que encuentre.' },
 };
 const ORDEN = ['chupacabras', 'polilla', 'piegrande', 'dover', 'jersey', 'invunche', 'flatwoods', 'peuchen', 'wendigo', 'dueno', 'chonchon', 'cuero', 'llorona', 'silbon', 'mapinguari', 'rana', 'fresno', 'buho', 'gusano', 'cabra'];
@@ -57,11 +57,20 @@ const CARA = {
   fresno: { t: .3, y: 0, z: .02, col: 0xcfcfca, nuca: [.5, .78, .48], luz: 0xffffff }, buho: { t: .36, y: .04, z: .06, col: 0x6a5a48, nuca: [.8, .78, .56], luz: 0xffa030, r: 1.5 },
   gusano: { t: .52, y: 0, z: .4, col: 0x8a4a40, nuca: [.5, .5, .1], luz: 0xffffff }, cabra: { t: .36, y: .02, z: .1, col: 0x5e4e40, nuca: [.46, .54, .52], luz: 0xffd070 },
 };
+function ensucia(k, t) { // cuencas hundidas, sangre que baja de los ojos y salpica la boca
+  const i = t.image, c = document.createElement('canvas'), w = c.width = i.width, h = c.height = i.height, g = c.getContext('2d'), n = k.length * 7 + k.charCodeAt(1), X = x => (x / 2.24 + .5) * w, Y = y => (.5 - y / 2.8) * h; g.drawImage(i, 0, 0);
+  g.globalCompositeOperation = 'source-atop'; const os = ROSTROS[k].o, tinta = k === 'flatwoods' || k === 'llorona' ? '6,4,6' : k === 'dueno' ? '28,10,2' : '74,3,2';
+  for (const [x, y, , r] of os) { const a = X(x), b = Y(y), R = max(16, r * 2.6 / 2.24 * w), q = g.createRadialGradient(a, b, R * .28, a, b, R); q.addColorStop(0, 'rgba(0,0,0,.72)'); q.addColorStop(.55, 'rgba(8,2,2,.5)'); q.addColorStop(1, 'rgba(8,2,2,0)'); g.fillStyle = q; g.fillRect(a - R, b - R, R * 2, R * 2); }
+  const gota = (x, y, l, a, op) => { g.strokeStyle = `rgba(${tinta},${op})`; g.lineCap = 'round'; for (let j = 0; j < 9; j++) { const f = j / 9; g.lineWidth = a * (1 - f * .6); g.beginPath(); g.moveTo(x + sin(f * 5 + x) * 2.2, y + l * f); g.lineTo(x + sin((f + .12) * 5 + x) * 2.2, y + l * (f + .13)); g.stroke(); } g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(x + sin(5.6 + x) * 2.2, y + l * 1.02, a * .62, 0, 7); g.fill(); };
+  os.slice(0, 6).forEach(([x, y, , r], e) => { for (let j = 0; j < 3; j++) gota(X(x) + (hash(j + e * 5, n) - .5) * r / 2.24 * w * 1.3, Y(y) + r / 2.8 * h * .5, h * (.1 + hash(j, n + e) * .22), 2 + hash(j + 4, n + e) * 3.5, .82); });
+  if (k !== 'dueno') { for (let j = 0; j < 9; j++) gota(w * (.36 + hash(j, n + 20) * .28), h * (.62 + hash(j, n + 21) * .08), h * (.07 + hash(j, n + 22) * .2), 1.6 + hash(j, n + 23) * 4, .75); for (let j = 0; j < 46; j++) { g.fillStyle = `rgba(${tinta},${.35 + hash(j, n) * .5})`; g.beginPath(); g.arc(w * (.16 + hash(j, n + 1) * .68), h * (.38 + hash(j, n + 2) * .52), .7 + hash(j, n + 3) ** 3 * 5, 0, 7); g.fill(); } }
+  const v = g.createRadialGradient(w / 2, h * .48, w * .2, w / 2, h * .48, w * .62); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.5)'); g.fillStyle = v; g.fillRect(0, 0, w, h); t.image = c; t.needsUpdate = true;
+}
 const geoCara = {}, texCara = {}, cargaT = new T.TextureLoader(), porSubir = [];
 for (const k in CARA) {
   const R0 = ROSTROS[k], b = Uint8Array.from(atob(R0.p), c => c.charCodeAt(0)), g = new T.PlaneGeometry(2.24, 2.8, 40, 50), p = g.attributes.position, ix = []; for (let i = 0; i < p.count; i++) p.setZ(i, b[i] ? (b[i] - 1) / 254 * 2.6 - 1.3 : -.4);
   // los puntos sin usar van al centro: si no, el cadáver quedaría flotando sobre ellos
-  const q = g.index.array; for (let i = 0; i < q.length; i += 3) if (b[q[i]] && b[q[i + 1]] && b[q[i + 2]]) ix.push(q[i], q[i + 1], q[i + 2]); { const us = new Set(ix); for (let i = 0; i < p.count; i++) if (!us.has(i)) p.setXYZ(i, 0, 0, -.2); } g.setIndex(ix); g.computeVertexNormals(); geoCara[k] = g; const t = texCara[k] = cargaT.load(ROSTROS[k].t, t => porSubir.push(t)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
+  const q = g.index.array; for (let i = 0; i < q.length; i += 3) if (b[q[i]] && b[q[i + 1]] && b[q[i + 2]]) ix.push(q[i], q[i + 1], q[i + 2]); { const us = new Set(ix); for (let i = 0; i < p.count; i++) if (!us.has(i)) p.setXYZ(i, 0, 0, -.2); } g.setIndex(ix); g.computeVertexNormals(); geoCara[k] = g; const t = texCara[k] = cargaT.load(ROSTROS[k].t, t => { ensucia(k, t); porSubir.push(t); }); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
 }
 function ponCara(k, cab, mats, ojos, add, piel) {
   const c = CARA[k]; for (const o of [...cab.children]) { cab.remove(o); const i = ojos.indexOf(o); if (i >= 0) ojos.splice(i, 1); } const g = new T.Group(); g.position.set(0, c.y, c.z); g.scale.setScalar(c.t); cab.add(g);
@@ -167,6 +176,7 @@ function cuerpo(k) {
   if (!J.flota && !J.seg && !J.cabeza && !J.manta) { const h = cab.position.y || .6; oculto(lomo, new T.CylinderGeometry(.035, .045, h, 5).translate(0, h / 2, 0)); for (let i = 0; i < 4; i++) oculto(lomo, new T.TorusGeometry(h * .16 + .03, .016, 4, 9, PI * 1.5).rotateX(PI / 2), 0, h * (.38 + i * .13), .02).rotation.y = -.75; oculto(cab, new T.IcosahedronGeometry(k === 'dueno' ? .24 : .13, 1).scale(.9, 1, 1.2), 0, .02, .02); }
   if (J.seg) J.seg.forEach((e, i) => oculto(e, new T.CylinderGeometry(.035, .035, .28, 5).rotateX(PI / 2)));
   const p0 = { li: lomo.rotation.x, cx: cab.rotation.x, cz: cab.rotation.z, cy: cadera.position.y };
+  if (!['cuero', 'gusano', 'peuchen', 'chonchon'].includes(k)) g.scale.set(.95, k === 'dueno' ? 1.05 : 1.13, .95); // más altos y flacos de lo que deberían
   return { root, g, mats, J, k, p0, ojos, huesos, P: {}, fase: random(), golpeT: 0, dolor: 0, lado: 1, mira: 0, miraY: 0, giro: 0, agacha: 0 };
 }
 
@@ -201,7 +211,7 @@ function anima(b, dt, vel, aire, preso) {
   const k = suaviza(b, 'k', preso ? 0 : clamp(vel / 1.2), 9, dt), ag = suaviza(b, 'ag', b.agacha, 7, dt), mira = suaviza(b, 'mira', clamp(b.mira, -1.1, 1.1), 6, dt), miraY = suaviza(b, 'miraY', clamp(b.miraY, -.6, .7), 6, dt), giro = suaviza(b, 'giro', clamp(b.giro, -3, 3), 6, dt), air = suaviza(b, 'air', aire ? 1 : 0, 6, dt), forc = preso ? 1 : 0, temb = forc * sin(l * 31) * .05;
   const resp = sin(l * 1.9 + b.lado) * .5 + .5; J.lomo.scale.set(1 + resp * .025, 1, 1 + resp * .045);
 
-  { const e = CARA[b.k].t, a = suaviza(b, 'boca', ant * .9 + gol * .5 + dol * .5 + forc * .3, 18, dt), tm = b.golpeT > 0 ? (hash(floor(l * 28), 5) - .5) * .05 : 0; J.cara.scale.set(e * (1 - a * .07 + tm), e * (1 + a * .2), e * (1 + a * .05)); J.cara.rotation.z = tm * 2; } // la cara se estira al atacar
+  { const e = CARA[b.k].t, a = suaviza(b, 'boca', ant * .9 + gol * .5 + dol * .5 + forc * .3, 18, dt), tm = b.golpeT > 0 ? (hash(floor(l * 28), 5) - .5) * .05 : 0; J.cara.scale.set(e * (1 - a * .07 + tm), e * (1 + a * .2), e * (1 + a * .05)); J.cara.rotation.z = tm * 2 + (b.tic || 0); J.cara.rotation.y = b.ticY || 0; } // la cara se estira al atacar
   if (J.cabeza) { // chonchón: cuelga de sus orejas
     const w = l * 13 + b.fase * 7, y = air > .5 ? .7 : .95; b.g.position.set(sin(l * 2.1 + b.fase * 9) * .12, y - cos(w) * .07, gol * .7 - ant * .35 - dol * .3); b.g.rotation.set(vel * .05 * (1 - gol) + gol * .5 - ant * .4 - miraY * .4, mira * .5, sin(l * 1.7 + b.fase * 5) * .12 - giro * .08 + dol * .7 * b.lado);
     for (const [a, s] of [[J.aI, -1], [J.aD, 1]]) { a.rotation.order = 'ZYX'; a.rotation.set(-.45 + cos(w) * .3, 0, s * (sin(w) * .75 + .1)); } return;

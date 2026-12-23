@@ -95,7 +95,10 @@ p{margin:0}
 .fila button{padding:6px 12px;font-size:17px;border:1px solid rgba(234,227,207,.3)}
 .fila button[aria-pressed=true]{background:var(--hueso);color:var(--noche)}
 #ayuda{max-width:640px;font-size:17px;color:var(--bruma);margin-top:16px;line-height:1.4}
-#novedades{margin-top:8px;font-size:17px;color:var(--bruma);max-width:640px}#novedades summary{cursor:pointer;min-height:44px;line-height:44px}#novedades p{margin-bottom:6px}#novedades b{color:var(--hueso);font-weight:600}
+#nov{background:rgba(5,9,9,.86)}#nov h2{font-size:clamp(64px,12vw,140px);line-height:.88;margin-bottom:6px}#nov small{font-size:20px;color:var(--bruma)}
+#nov ul{list-style:none;margin:22px 0 26px;padding:0;max-width:34em;display:grid;gap:12px;font-size:clamp(19px,2.2vw,25px);line-height:1.3}#nov li{padding-bottom:12px;border-bottom:1px solid rgba(234,227,207,.2)}#nov li:last-child{border:0;padding:0}
+#nov .grande{position:sticky;bottom:0}@media (max-height:480px){#nov .grande{align-self:flex-end}#nov ul{max-width:calc(100% - 180px)}}#juego:has(#pausa:not([hidden])) :is(#hud,#tac){visibility:hidden}
+.menu .grande{background:var(--sangre);color:#fff;font-size:24px;padding:15px 30px;align-self:flex-start;flex:none}.menu .grande:hover{background:#e04a3b}
 #ayuda b{color:var(--hueso);font-weight:600}
 
 /* cuenta */
@@ -210,11 +213,12 @@ p{margin:0}
   <div class="fila" id="quien" hidden><span></span><button id="salirC">Cerrar sesión</button><button id="borrarC">Borrar cuenta</button></div>
   <div class="fila" id="dif" role="group" aria-label="Dificultad">Dificultad</div>
   <div id="ayuda"></div>
-  <details id="novedades"></details>
 </div>
+<div class="menu" id="nov" hidden><h2>Novedades</h2><small></small><ul></ul><button class="grande" id="novOk">Entendido</button></div>
+<div class="menu" id="pc" hidden><h2>¿Pantalla completa?</h2><p>Se ve mejor y da más miedo. Puedes cambiarlo cuando quieras en Pausa.</p><button class="grande" id="pcSi">Sí, pantalla completa</button><nav style="margin-top:8px"><button id="pcNo">No, jugar así</button></nav></div>
 <div class="menu" id="pausa" hidden>
   <h2>Pausa</h2>
-  <nav><button id="seguir">Seguir</button><button id="guardar">Guardar partida</button><button id="salir">Volver a la portada</button></nav>
+  <nav><button id="seguir">Seguir</button><button id="guardar">Guardar partida</button><button id="pcPausa">Pantalla completa</button><button id="salir">Volver a la portada</button></nav>
   <div class="fila" id="cal" role="group" aria-label="Gráficos">Gráficos</div>
   <div class="fila" id="sus" role="group" aria-label="Sustos con imágenes">Sustos con imágenes</div>
   <div class="fila" id="san" role="group" aria-label="Sangre">Sangre</div>

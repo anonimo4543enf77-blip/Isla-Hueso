@@ -39,8 +39,8 @@ p{margin:0}
 @keyframes grito{0%{transform:scale(.55)}18%{transform:scale(1.25) translate(1%,2%)}30%{transform:scale(1.32) translate(-2%,0) rotate(1deg)}45%{transform:scale(1.4) translate(2%,-1%) rotate(-2deg)}60%{transform:scale(1.55) translate(-2%,2%)}78%{transform:scale(1.7) translate(1%,-2%) rotate(1deg)}100%{transform:scale(2.3)}}
 #negro{z-index:6;background:#000;opacity:0;transition:opacity .8s}
 #grano{opacity:.09;background-size:180px;inset:-180px;will-change:transform}
+#cursor{position:fixed;left:-2px;top:-2px;z-index:50;pointer-events:none;will-change:transform}button.vh{outline:2px solid var(--hueso);outline-offset:1px}
 #hud #cancela{position:absolute;left:50%;top:66%;transform:translateX(-50%);pointer-events:auto;background:rgba(11,19,17,.82);border:1px solid var(--hueso);z-index:3}#hud #cancela b{color:var(--sangre2);margin-right:6px}
-#vidas{position:absolute;left:50%;top:92px;transform:translateX(-50%);text-align:center;width:min(420px,70vw);font-size:16px;line-height:1.2}#vidas b{display:block;font-size:18px}#vidas span{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:5px 0 3px}#vidas i{width:13px;height:13px;background:var(--sangre2);transform:rotate(45deg) scale(.72);box-shadow:0 0 3px #000}#vidas i.no{background:rgba(8,14,12,.75)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* marcador */
@@ -177,7 +177,7 @@ p{margin:0}
   <div id="obj"></div>
   <div id="reloj"><canvas id="brujula" width="420" height="30"></canvas><div id="dia"></div><div id="hora"><b></b></div></div>
   <div id="avisos" aria-live="polite"></div>
-  <div id="vidas" hidden></div><button id="cancela" hidden></button><div id="mira"></div><div id="pista"></div>
+  <button id="cancela" hidden></button><div id="mira"></div><div id="pista"></div>
   <div id="anuncio"><h2></h2><p></p></div>
   <div id="sub" aria-live="polite"></div>
   <div id="vida"></div><div id="manos"></div><div id="der"></div>
@@ -229,6 +229,7 @@ p{margin:0}
   <div class="fila" id="vol" role="group" aria-label="Volumen">Volumen</div>
   <div class="fila" id="sen" role="group" aria-label="Sensibilidad">Sensibilidad</div>
 </div>
+<div id="cursor" hidden><svg width="24" height="28" viewBox="0 0 24 28"><path d="M2 2v20l5.5-5 3.6 8.4 3.8-1.6-3.6-8.2H19z" fill="#eae3cf" stroke="#0b1311" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
 <div class="menu" id="fin" hidden><h2></h2><p></p><nav></nav></div>
 
 </div>

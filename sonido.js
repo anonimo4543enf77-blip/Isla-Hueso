@@ -74,6 +74,7 @@ const S = (() => {
     tue(p) { for (const t of [0, .42]) { tono(980, .12, .16, 'triangle', 700, p, t); tono(620, .22, .14, 'triangle', 430, p, t + .1); } },
     llanto(p) { for (let i = 0; i < 4; i++) tono(700 - i * 45, .75, .13, 'sine', 470 - i * 35, p, i * .8); soplo(1300, 3, .05, p, 'bandpass', 600); },
     llamado(p) { tono(520, .35, .12, 'triangle', 640, p); tono(640, .6, .12, 'triangle', 430, p, .4); },
+    dodo(p, v) { voz(300, .22, .3 * v, p, 24, 1.5); voz(250, .34, .34 * v, p, 21, 1.3); tono(420, .2, .09 * v, 'triangle', 260, p, .1); },
     grito(b, p) { voz(b * 2.3 + 160, 1.25, 1.1, p, 67, 2.1); voz(b * .9 + 60, 1.4, .9, p, 29, 1.5); soplo(2600, 1, .7, p, 'bandpass', 900); },
     jadeo(p) { for (let i = 0; i < 3; i++) { soplo(700, .38, .5, p, 'bandpass', 380, i * .62); soplo(420, .26, .35, p, 'bandpass', 600, i * .62 + .36); } },
     rasguno(p) { for (let i = 0; i < 4; i++) soplo(3400 - i * 300, .28, .45, p, 'bandpass', 1500, i * .19); for (let i = 0; i < 3; i++) tono(900 + i * 130, .22, .05, 'sawtooth', 620, p, i * .2); },

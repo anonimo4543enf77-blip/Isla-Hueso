@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Isla Hueso</title>
+<meta name="claude:search" content="Página de presentación con botón para jugar en el navegador, y el juego: terror y supervivencia en primera persona, en 3D y en español. Caes en una isla desconocida tras un accidente de avión, encuentras una cabaña, la mejoras, colocas trampas y resistes cada noche a un críptido distinto. Un solo jugador, cuenta con partida guardada, oscuro y con niebla. Survival horror, isla, criaturas, construcción.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Titulo;src:url(titulo.woff2);font-weight:700}
+@font-face{font-family:Texto;src:url(texto.woff2);font-weight:400}
+@font-face{font-family:Texto;src:url(fuerte.woff2);font-weight:600}
+:root{color-scheme:dark;--noche:#0b1311;--musgo:#16241f;--hueso:#eae3cf;--bruma:#9db3a8;--sangre:#c8382b;--sangre2:#e2573f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--noche);color:var(--hueso);font:400 18px/1.45 Texto,Georgia,serif;overflow-x:clip}
+body.jugando{overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#c{touch-action:none}
+button{font:600 18px/1.2 Texto,Georgia,serif;color:var(--hueso);background:none;border:0;cursor:pointer;min-height:44px;padding:8px 16px}
+button:focus-visible{outline:2px solid var(--hueso);outline-offset:2px}
+h1,h2{font-family:Titulo,Georgia,serif;font-weight:700;line-height:1;margin:0}
+p{margin:0}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.capa{position:fixed;inset:0;pointer-events:none}
+#vin{background:radial-gradient(ellipse at center,transparent 45%,rgba(3,7,6,.78) 115%)}
+#dolor{background:radial-gradient(ellipse at center,transparent 30%,rgba(150,18,10,.85) 110%);opacity:0}
+#cara{background:#000 center/contain no-repeat;opacity:0;z-index:5}#cara.grito{animation:grito .8s linear}
+@keyframes grito{0%{transform:scale(.55)}18%{transform:scale(1.25) translate(1%,2%)}30%{transform:scale(1.32) translate(-2%,0) rotate(1deg)}45%{transform:scale(1.4) translate(2%,-1%) rotate(-2deg)}60%{transform:scale(1.55) translate(-2%,2%)}78%{transform:scale(1.7) translate(1%,-2%) rotate(1deg)}100%{transform:scale(2.3)}}
+#negro{z-index:6;background:#000;opacity:0;transition:opacity .8s}
+#grano{opacity:.09;background-size:180px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* marcador */
+#hud{position:fixed;inset:0;pointer-events:none;padding:max(14px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));text-shadow:0 1px 3px #000}
+#vida{position:absolute;left:max(18px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:190px;display:grid;gap:5px;font-size:15px;line-height:1.1}
+#vida div{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px}
+#vida i{height:7px;background:rgba(8,14,12,.7);display:block;border-radius:1px;overflow:hidden}
+#vida b{display:block;height:100%;background:var(--hueso);transition:width .3s}
+#vida .bajo{color:var(--sangre2)}#vida .bajo b{background:var(--sangre2)}
+#reloj{position:absolute;top:12px;left:50%;transform:translateX(-50%);text-align:center;width:min(420px,60vw)}
+#brujula{width:100%;height:30px;display:block}
+#dia{font:700 24px/1 Titulo,serif}
+#hora{height:3px;background:rgba(8,14,12,.6);margin:6px auto 0;width:150px}#hora b{display:block;height:100%;background:var(--hueso)}
+#obj{position:absolute;left:18px;top:14px;max-width:min(250px,30vw);font-size:17px;line-height:1.25}
+#obj small{display:block;color:var(--bruma);font-size:15px}
+#avisos{position:absolute;right:18px;top:14px;text-align:right;display:grid;gap:4px;font-size:17px;max-width:32vw}
+#avisos p{animation:va 4s forwards}@keyframes va{0%{opacity:0}8%,75%{opacity:1}100%{opacity:0}}
+#mira{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--hueso);opacity:.75}
+#pista{position:absolute;left:50%;top:57%;transform:translateX(-50%);text-align:center;white-space:pre-line;font-size:18px;width:min(420px,80vw)}
+#sub{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);width:min(620px,86vw);text-align:center;font-size:21px;line-height:1.3;opacity:0;transition:opacity .5s}
+#anuncio{position:absolute;left:50%;top:28%;transform:translate(-50%,0);text-align:center;opacity:0;transition:opacity 1s;width:90vw}
+#anuncio h2{font-size:clamp(44px,8vw,84px)}
+#manos{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;font-size:15px;line-height:1.1}
+#manos span{background:rgba(11,19,17,.6);padding:7px 11px;min-width:74px;text-align:center;border-bottom:3px solid transparent;color:var(--bruma)}
+#manos .on{border-color:var(--hueso);color:var(--hueso)}
+#der{position:absolute;right:18px;bottom:max(16px,env(safe-area-inset-bottom,0px));text-align:right;font-size:15px;line-height:1.35;color:var(--bruma)}
+#der b{color:var(--hueso);font-weight:600}
+
+/* táctil */
+#tac{position:fixed;inset:0;pointer-events:none;display:none;touch-action:none}
+.tactil #tac{display:block}
+.tactil #vida{bottom:auto;top:58px;width:138px;font-size:13px;gap:4px}.tactil #vida div{grid-template-columns:54px 1fr}.tactil #obj{top:10px;font-size:15px}.tactil #der{display:none}
+.tactil #avisos{top:62px;font-size:15px}.tactil #sub{bottom:74px;font-size:17px;width:min(420px,46vw)}.tactil #pista{font-size:16px;width:46vw}
+.tactil #manos span{min-width:58px;padding:11px 8px;pointer-events:auto;touch-action:none}
+#tac button{position:absolute;right:var(--x);bottom:calc(var(--y) + env(safe-area-inset-bottom,0px));pointer-events:auto;width:60px;height:60px;padding:0;border-radius:50%;background:rgba(22,36,31,.6);border:1px solid rgba(234,227,207,.35);font-size:14px;touch-action:none;margin-right:env(safe-area-inset-right,0px)}
+#tac button:active,#tac .on{background:rgba(234,227,207,.85);color:var(--noche)}
+#tac [data-t=golpe]{width:88px;height:88px;font-size:16px;background:rgba(200,56,43,.55)}
+#tac .arriba{bottom:auto;top:max(10px,env(safe-area-inset-top,0px));width:auto;height:44px;min-height:44px;border-radius:22px;padding:0 14px}
+#palo{position:absolute;left:calc(26px + env(safe-area-inset-left,0px));bottom:58px;width:116px;height:116px;border-radius:50%;border:1px solid rgba(234,227,207,.35);background:rgba(22,36,31,.3)}#palo.corre{border:2px solid var(--sangre2)}
+#palo i{position:absolute;left:33px;top:33px;width:50px;height:50px;border-radius:50%;background:rgba(234,227,207,.45)}
+
+@media (orientation:portrait) and (max-width:700px){#reloj{width:42vw;top:66px;left:72%}#obj{max-width:44vw}.tactil #avisos{top:128px;max-width:44vw}.tactil #vida{top:78px;width:120px}.tactil #sub{bottom:300px;width:84vw}.tactil #pista{width:80vw}#palo{bottom:110px}#tac button:not(.arriba){margin-bottom:56px}}
+@media (max-height:480px){.menu>:first-child{margin-top:auto}
+.menu h1{font-size:64px!important}.menu>p{margin-bottom:8px!important;font-size:17px!important}.menu{padding-block:14px!important}}
+/* portada, pausa, final */
+.menu{position:fixed;inset:0;display:flex;flex-direction:column;padding:clamp(20px,5vw,64px);background:linear-gradient(90deg,rgba(6,11,10,.8),rgba(6,11,10,.3) 48%,transparent 70%);overflow:auto;touch-action:auto}
+.menu>:first-child{margin-top:auto}
+.menu h1{font-size:clamp(64px,13vw,150px);line-height:.85;margin-bottom:14px}
+.menu h2{font-size:clamp(44px,8vw,80px);margin-bottom:12px}
+.menu>p{max-width:46ch;font-size:20px;margin-bottom:20px;text-shadow:0 1px 4px #000}
+.menu nav{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-left:-16px}
+.menu nav button{font-size:25px}
+.menu nav button:hover{color:#fff;background:rgba(200,56,43,.85)}
+.menu .fila{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;font-size:17px;color:var(--bruma)}
+.fila button{padding:6px 12px;font-size:17px;border:1px solid rgba(234,227,207,.3)}
+.fila button[aria-pressed=true]{background:var(--hueso);color:var(--noche)}
+#ayuda{max-width:640px;font-size:17px;color:var(--bruma);margin-top:16px;line-height:1.4}
+#novedades{margin-top:8px;font-size:17px;color:var(--bruma);max-width:640px}#novedades summary{cursor:pointer;min-height:44px;line-height:44px}#novedades p{margin-bottom:6px}#novedades b{color:var(--hueso);font-weight:600}
+#ayuda b{color:var(--hueso);font-weight:600}
+
+/* cuenta */
+#cuenta h1{font-size:clamp(48px,8vw,96px)}#cuenta h2{font-size:38px}
+#fC{display:grid;gap:10px;width:min(360px,100%)}#fC label{display:grid;gap:3px;font-size:17px;color:var(--bruma)}
+#fC input{font:400 18px Texto,Georgia,serif;color:var(--hueso);background:rgba(11,19,17,.85);border:1px solid rgba(234,227,207,.4);padding:9px 12px;min-height:44px;width:100%;user-select:text;-webkit-user-select:text}#fC input:focus{outline:2px solid var(--hueso);outline-offset:1px}
+#fC button{text-align:left;padding-inline:0;min-height:40px}#fC .lleno{background:var(--hueso);color:var(--noche);text-align:center;min-height:46px}#fC .lleno:disabled{opacity:.6}
+#msgC{min-height:28px;margin-top:10px;font-size:18px;color:var(--hueso);max-width:46ch}
+/* mochila */
+#panel{position:fixed;inset:0;background:rgba(9,16,14,.95);display:flex;flex-direction:column;padding:clamp(14px,3vw,36px);touch-action:auto}
+#tabs{display:flex;overflow-x:auto;touch-action:pan-x;flex:none;align-items:center;gap:2px;margin-bottom:16px}
+#tabs button{flex:none;color:var(--bruma);padding:8px 14px;font-size:20px}
+#tabs button[aria-selected=true]{color:var(--noche);background:var(--hueso)}
+#tabs #menuP{margin-left:auto}#tabs #cerrar{color:var(--hueso);position:sticky;right:0;background:#0b1412}
+#cont{flex:1;overflow:auto;max-width:1100px;width:100%;user-select:text;touch-action:pan-y}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:10px}
+.lista article{background:var(--musgo);padding:14px 16px;display:flex;flex-direction:column;gap:5px}
+.lista h3{margin:0;font-size:21px;line-height:1.15;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.lista h3 span{color:var(--bruma);font-weight:400;font-size:17px;flex:none}
+.lista p{font-size:17px;line-height:1.35;color:#cfd3c4}
+.costo{color:var(--bruma)!important;margin-top:auto}.costo .no{color:var(--sangre2)}
+.lista button{background:var(--hueso);color:var(--noche);align-self:flex-start;margin-top:6px}
+.lista button:disabled{background:rgba(234,227,207,.14);color:var(--bruma);cursor:default}
+#cont h2{font-size:34px;margin:4px 0 12px}#cont h2:not(:first-child){margin-top:26px}
+#mapa{width:min(100%,62vh,620px);display:block;background:#0a1a1e}
+.nota{max-width:64ch;margin-bottom:14px}
+.hoja{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}.hoja .nota{flex:1 1 240px}.hoja img{width:150px;transform:rotate(-1.5deg);border:6px solid #d8d0ba}.borrosa{filter:blur(5px) brightness(.55)}.lista article>img{width:calc(100% + 32px);margin:-14px -16px 8px;aspect-ratio:1;object-fit:cover;object-position:50% 25%}
+</style>
+</head>
+<body>
+<style>
+#inicio .cartel{position:relative;min-height:min(100vh,860px);min-height:min(100svh,860px);display:flex;flex-direction:column;justify-content:flex-end;padding:max(5vw,20px);background:#070d0f url(img/cabana.jpg) 62% center/cover}
+#inicio .cartel::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b1311 2%,rgba(11,19,17,.55) 45%,transparent 75%)}
+#inicio .cartel>*{position:relative}
+#inicio h1{font-size:clamp(64px,13vw,150px);line-height:.85}
+#inicio .cartel p{max-width:36ch;font-size:clamp(20px,2.4vw,26px);line-height:1.3;margin:18px 0 24px;text-shadow:0 1px 6px #000}
+.jugar{background:var(--sangre);color:#fff;font-size:24px;padding:16px 30px;align-self:flex-start;min-width:270px}.jugar:hover{background:#e04a3b}.jugar:disabled{background:#6d2a24;cursor:progress}
+#inicio .cartel small{font-size:17px;color:#cfd3c4;margin-top:12px;text-shadow:0 1px 6px #000}
+#inicio .par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#inicio .par figure{margin:0;position:relative}#inicio img{display:block;width:100%;object-fit:cover}
+#inicio .par img{aspect-ratio:3/2}#inicio figcaption{padding:20px max(5vw,20px) 36px}
+#inicio h2{font-size:clamp(34px,5vw,50px);line-height:1.02;margin-bottom:10px}#inicio .par p{max-width:46ch;color:#d9d8c8}
+#bichos{background:#000;padding:clamp(36px,6vw,72px) 0}#bichos>h2,#bichos>p{margin-inline:max(5vw,20px)}#bichos>p{max-width:56ch;margin-bottom:22px;color:#dccfc4}
+#fila{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 max(5vw,20px) 14px;scroll-padding-left:max(5vw,20px)}
+#fila article{flex:0 0 min(250px,68vw);scroll-snap-align:start}#fila img{aspect-ratio:4/5;background:#000}#fila h3{font:600 21px/1.2 Texto,serif;margin:10px 0 2px}#fila p{font-size:17px;line-height:1.35;color:#cdbfb4}
+#como{padding:clamp(36px,6vw,72px) max(5vw,20px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 6vw;background:var(--musgo)}#como h2{grid-column:1/-1;margin:0}#como h3{font:600 24px/1.2 Texto,serif;margin:0 0 8px}#como p{max-width:50ch}
+#final_{padding:clamp(40px,7vw,90px) max(5vw,20px);display:flex;flex-direction:column}#final_ h2{max-width:16ch;margin-bottom:22px}
+@media (orientation:portrait) and (max-width:700px){#inicio .cartel{background-position:97% center}}
+@media (max-width:640px){#inicio .par{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="inicio">
+  <section class="cartel">
+    <h1>Isla Hueso</h1>
+    <p>Tienes 18 años, tu avión cayó y estás a solas en una isla que no sale en los mapas. Repara la cabaña antes de que oscurezca.</p>
+    <button class="jugar" id="jugar1">Jugar en el navegador</button>
+    <small>Gratis, sin descargas. Funciona en computador y celular. Adentro creas tu cuenta para guardar la partida. Tiene sustos, sangre e imágenes perturbadoras.</small>
+  </section>
+  <section class="par">
+    <figure><img src="img/dia.jpg" alt="La playa de día con los restos del avión" loading="lazy"><figcaption><h2>De día, prepárate</h2><p>Revisa las maletas, tala, junta chatarra y busca comida. Mejora puerta, ventanas, techo y paredes, levanta un cerco y coloca trampas. El diario de la mesa te dice qué viene esta noche.</p></figcaption></figure>
+    <figure><img src="img/noche.jpg" alt="El Wendigo de noche frente a la cabaña rodeada de trampas" loading="lazy"><figcaption><h2>De noche, resiste</h2><p>Algo distinto sale del bosque cada noche y sabe dónde duermes. Repara mientras golpea, pelea si entra y aguanta hasta que amanezca. Son diez noches hasta el rescate, si arreglas la radio.</p></figcaption></figure>
+  </section>
+  <section id="bichos"><h2>Lo que vive en la isla</h2><p>Críptidos y criaturas de leyenda. A cada uno se le gana de otra manera, y lo que te salvó anoche puede llamar al siguiente.</p><div id="fila" tabindex="0" role="region" aria-label="Criaturas"></div></section>
+  <section id="como"><h2>Cómo se juega</h2>
+    <div><h3>En computador</h3><p>WASD para moverte, ratón para mirar y clic para golpear. E usa, R repara, F enciende la linterna y Tab abre la mochila. Con audífonos se escucha por dónde vienen.</p></div>
+    <div><h3>En celular</h3><p>El pulgar izquierdo camina y el derecho mira. Los botones de golpear, usar y reparar quedan a mano. Ponlo en horizontal para ver más.</p></div>
+  </section>
+  <section id="final_"><h2>Quedan pocas horas de luz</h2><button class="jugar" id="jugar2">Jugar en el navegador</button></section>
+</main>
+<div id="juego" hidden>
+<canvas id="c" aria-label="Vista del juego en primera persona"></canvas>
+<div class="capa" id="vin"></div><div class="capa" id="grano"></div><div class="capa" id="dolor"></div><div class="capa" id="cara"></div><div class="capa" id="negro"></div>
+
+<div id="hud" hidden>
+  <div id="obj"></div>
+  <div id="reloj"><canvas id="brujula" width="420" height="30"></canvas><div id="dia"></div><div id="hora"><b></b></div></div>
+  <div id="avisos" aria-live="polite"></div>
+  <div id="mira"></div><div id="pista"></div>
+  <div id="anuncio"><h2></h2><p></p></div>
+  <div id="sub" aria-live="polite"></div>
+  <div id="vida"></div><div id="manos"></div><div id="der"></div>
+</div>
+<div id="tac">
+  <div id="palo"><i></i></div>
+  <button data-t="golpe" style="--x:22px;--y:34px">Golpear</button>
+  <button data-t="usar" style="--x:122px;--y:26px">Usar</button>
+  <button data-t="saltar" style="--x:192px;--y:26px">Saltar</button>
+  <button data-t="reparar" style="--x:120px;--y:96px" hidden>Reparar</button>
+  <button data-t="luz" style="--x:36px;--y:132px">Luz</button>
+  <button data-t="comer" style="--x:36px;--y:200px">Comer</button>
+  <button data-t="vendar" style="--x:104px;--y:168px">Vendar</button>
+  <button class="arriba" data-t="mochila" style="--x:98px">Mochila</button>
+  <button class="arriba" data-t="pausa" style="--x:16px">Pausa</button>
+</div>
+
+<div id="panel" hidden><div id="tabs" role="tablist"></div><div id="cont"></div></div>
+
+<div class="menu" id="cuenta">
+  <h1>Isla Hueso</h1><h2>Crea tu cuenta</h2><p id="introC"></p>
+  <form id="fC" hidden novalidate>
+    <label id="campoN">Nombre de superviviente<input id="cN" name="nombre" maxlength="24" autocomplete="nickname"></label>
+    <label id="campoE">Correo<input id="cE" name="correo" type="email" autocomplete="email"></label>
+    <label id="campoP">Contraseña<input id="cP" name="clave" type="password" autocomplete="new-password"></label>
+    <button id="okC" class="lleno">Crear cuenta</button>
+    <button type="button" id="otraC">Ya tengo cuenta</button><button type="button" id="olvidoC">Olvidé mi contraseña</button>
+  </form>
+  <div id="msgC" role="status"></div>
+  <div class="fila"><button id="reintC" hidden>Reintentar</button><button id="aquiC" hidden>Jugar solo en este equipo</button></div>
+</div>
+<div class="menu" id="portada" hidden>
+  <h1>Isla Hueso</h1>
+  <p>Tienes 18 años y era tu primer vuelo a solas. Nadie sabe que caíste aquí. Hay una cabaña, y cada noche algo distinto viene a buscarla.</p>
+  <nav><button id="continuar" hidden>Continuar</button><button id="nueva">Nueva partida</button></nav>
+  <div class="fila" id="quien" hidden><span></span><button id="salirC">Cerrar sesión</button><button id="borrarC">Borrar cuenta</button></div>
+  <div class="fila" id="dif" role="group" aria-label="Dificultad">Dificultad</div>
+  <div id="ayuda"></div>
+  <details id="novedades"></details>
+</div>
+<div class="menu" id="pausa" hidden>
+  <h2>Pausa</h2>
+  <nav><button id="seguir">Seguir</button><button id="guardar">Guardar partida</button><button id="salir">Volver a la portada</button></nav>
+  <div class="fila" id="cal" role="group" aria-label="Gráficos">Gráficos</div>
+  <div class="fila" id="sus" role="group" aria-label="Sustos con imágenes">Sustos con imágenes</div>
+  <div class="fila" id="san" role="group" aria-label="Sangre">Sangre</div>
+  <div class="fila" id="vol" role="group" aria-label="Volumen">Volumen</div>
+  <div class="fila" id="sen" role="group" aria-label="Sensibilidad">Sensibilidad</div>
+</div>
+<div class="menu" id="fin" hidden><h2></h2><p></p><nav></nav></div>
+
+</div>
+<script>
+{
+  const B = [['chupacabras', 'Chupacabras', 'Vienen de a dos y corren agachados.'], ['polilla', 'Hombre Polilla', 'La luz lo llama.'], ['piegrande', 'Pie Grande', 'Lento, enorme, y tira piedras.'], ['dover', 'Demonio de Dover', 'No se mueve mientras lo miras.'], ['jersey', 'Diablo de Jersey', 'Entra por el techo.'], ['invunche', 'Invunche', 'Ninguna trampa lo sujeta.'], ['flatwoods', 'Monstruo de Flatwoods', 'Su niebla cruza las paredes.'], ['peuchen', 'Peuchén', 'No le sostengas la mirada.'], ['wendigo', 'Wendigo', 'Pide ayuda con voz humana.'], ['ultima', 'La décima noche', 'No está en ningún libro.']];
+  document.getElementById('fila').innerHTML = B.map(([k, n, t]) => `<article><img src="img/${k}.jpg" alt="" loading="lazy"><h3>${n}</h3><p>${t}</p></article>`).join('');
+  // El juego pesa más que esta página: se carga recién al tocar Jugar.
+  const P = ['three.min.js', 'sonido.js', 'mundo.js', 'rostros.js', 'criaturas.js', 'sangre.js', 'config.js', 'cuenta.js', 'juego.js'], bs = [document.getElementById('jugar1'), document.getElementById('jugar2')];
+  const carga = u => new Promise((si, no) => { const s = document.createElement('script'); s.src = u; s.onload = si; s.onerror = () => { s.remove(); no(); }; document.body.append(s); }), respira = () => new Promise(r => setTimeout(r, 30));
+  let hecho = 0, ocupado = false;
+  const jugar = async () => {
+    if (ocupado) return; ocupado = true; bs.forEach(b => b.disabled = true);
+    try { while (hecho < P.length) { bs.forEach(b => b.textContent = `Cargando la isla, ${Math.round(hecho / P.length * 100)} %`); await respira(); if (hecho === P.length - 1) { document.body.classList.add('jugando'); document.getElementById('inicio').hidden = true; document.getElementById('juego').hidden = false; scrollTo(0, 0); } await carga(P[hecho]); hecho++; } }
+    catch { document.body.classList.remove('jugando'); document.getElementById('inicio').hidden = false; document.getElementById('juego').hidden = true; bs.forEach(b => { b.disabled = false; b.textContent = 'No cargó. Intentar otra vez'; }); ocupado = false; }
+  };
+  bs.forEach(b => b.onclick = jugar); window.jugar = jugar;
+}
+</script>
+</body>
+</html>

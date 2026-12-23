@@ -23,6 +23,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--noche);color:var(--hueso);font:400 18px/1.45 Texto,Georgia,serif;overflow-x:clip}
+*{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}input{user-select:text;-webkit-user-select:text}img{-webkit-user-drag:none}
 body.jugando{overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 #c{touch-action:none}
 button{font:600 18px/1.2 Texto,Georgia,serif;color:var(--hueso);background:none;border:0;cursor:pointer;min-height:44px;padding:8px 16px}
@@ -37,7 +38,9 @@ p{margin:0}
 #cara{background:#000 center/contain no-repeat;opacity:0;z-index:5}#cara.grito{animation:grito .8s linear}
 @keyframes grito{0%{transform:scale(.55)}18%{transform:scale(1.25) translate(1%,2%)}30%{transform:scale(1.32) translate(-2%,0) rotate(1deg)}45%{transform:scale(1.4) translate(2%,-1%) rotate(-2deg)}60%{transform:scale(1.55) translate(-2%,2%)}78%{transform:scale(1.7) translate(1%,-2%) rotate(1deg)}100%{transform:scale(2.3)}}
 #negro{z-index:6;background:#000;opacity:0;transition:opacity .8s}
-#grano{opacity:.09;background-size:180px}
+#grano{opacity:.09;background-size:180px;inset:-180px;will-change:transform}
+#hud #cancela{position:absolute;left:50%;top:66%;transform:translateX(-50%);pointer-events:auto;background:rgba(11,19,17,.82);border:1px solid var(--hueso);z-index:3}#hud #cancela b{color:var(--sangre2);margin-right:6px}
+#vidas{position:absolute;left:50%;top:92px;transform:translateX(-50%);text-align:center;width:min(420px,70vw);font-size:16px;line-height:1.2}#vidas b{display:block;font-size:18px}#vidas span{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:5px 0 3px}#vidas i{width:13px;height:13px;background:var(--sangre2);transform:rotate(45deg) scale(.72);box-shadow:0 0 3px #000}#vidas i.no{background:rgba(8,14,12,.75)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* marcador */
@@ -113,7 +116,7 @@ p{margin:0}
 #tabs button{flex:none;color:var(--bruma);padding:8px 14px;font-size:20px}
 #tabs button[aria-selected=true]{color:var(--noche);background:var(--hueso)}
 #tabs #menuP{margin-left:auto}#tabs #cerrar{color:var(--hueso);position:sticky;right:0;background:#0b1412}
-#cont{flex:1;overflow:auto;max-width:1100px;width:100%;user-select:text;touch-action:pan-y}
+#cont{flex:1;overflow:auto;max-width:1100px;width:100%;touch-action:pan-y}
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:10px}
 .lista article{background:var(--musgo);padding:14px 16px;display:flex;flex-direction:column;gap:5px}
 .lista h3{margin:0;font-size:21px;line-height:1.15;font-weight:600;display:flex;justify-content:space-between;gap:8px}
@@ -159,9 +162,9 @@ p{margin:0}
     <figure><img src="dia.jpg" alt="La playa de día con los restos del avión" loading="lazy"><figcaption><h2>De día, prepárate</h2><p>Revisa las maletas, tala, junta chatarra y busca comida. Mejora puerta, ventanas, techo y paredes, levanta un cerco y coloca trampas. El diario de la mesa te dice qué viene esta noche.</p></figcaption></figure>
     <figure><img src="noche.jpg" alt="El Wendigo de noche frente a la cabaña rodeada de trampas" loading="lazy"><figcaption><h2>De noche, resiste</h2><p>Algo distinto sale del bosque cada noche y sabe dónde duermes. Repara mientras golpea, pelea si entra y aguanta hasta que amanezca. Son diez noches hasta el rescate, si arreglas la radio.</p></figcaption></figure>
   </section>
-  <section id="bichos"><h2>Lo que vive en la isla</h2><p>Críptidos y criaturas de leyenda. A cada uno se le gana de otra manera, y lo que te salvó anoche puede llamar al siguiente.</p><div id="fila" tabindex="0" role="region" aria-label="Criaturas"></div></section>
+  <section id="bichos"><h2>Lo que vive en la isla</h2><p>Veinte críptidos y criaturas de leyenda, y nunca llegan en el mismo orden. A cada uno se le gana de otra manera, y lo que te salvó anoche puede llamar al siguiente.</p><div id="fila" tabindex="0" role="region" aria-label="Criaturas"></div></section>
   <section id="como"><h2>Cómo se juega</h2>
-    <div><h3>En computador</h3><p>WASD para moverte, ratón para mirar y clic para golpear. E usa, R repara, F enciende la linterna y Tab abre la mochila. Con audífonos se escucha por dónde vienen.</p></div>
+    <div><h3>En computador</h3><p>WASD para moverte, ratón para mirar y clic para golpear. E usa, R repara, F enciende la linterna, Tab abre la mochila y P la pausa. Con audífonos se escucha por dónde vienen.</p></div>
     <div><h3>En celular</h3><p>El pulgar izquierdo camina y el derecho mira. Los botones de golpear, usar y reparar quedan a mano. Ponlo en horizontal para ver más.</p></div>
   </section>
   <section id="final_"><h2>Quedan pocas horas de luz</h2><button class="jugar" id="jugar2">Jugar en el navegador</button></section>
@@ -174,7 +177,7 @@ p{margin:0}
   <div id="obj"></div>
   <div id="reloj"><canvas id="brujula" width="420" height="30"></canvas><div id="dia"></div><div id="hora"><b></b></div></div>
   <div id="avisos" aria-live="polite"></div>
-  <div id="mira"></div><div id="pista"></div>
+  <div id="vidas" hidden></div><button id="cancela" hidden></button><div id="mira"></div><div id="pista"></div>
   <div id="anuncio"><h2></h2><p></p></div>
   <div id="sub" aria-live="polite"></div>
   <div id="vida"></div><div id="manos"></div><div id="der"></div>
@@ -219,6 +222,7 @@ p{margin:0}
 <div class="menu" id="pausa" hidden>
   <h2>Pausa</h2>
   <nav><button id="seguir">Seguir</button><button id="guardar">Guardar partida</button><button id="pcPausa">Pantalla completa</button><button id="salir">Volver a la portada</button></nav>
+  <p id="notaP2">Con la tecla <b>P</b> abres y cierras este menú sin salir de pantalla completa.</p>
   <div class="fila" id="cal" role="group" aria-label="Gráficos">Gráficos</div>
   <div class="fila" id="sus" role="group" aria-label="Sustos con imágenes">Sustos con imágenes</div>
   <div class="fila" id="san" role="group" aria-label="Sangre">Sangre</div>
@@ -229,8 +233,9 @@ p{margin:0}
 
 </div>
 <script>
+addEventListener('dragstart', e => e.preventDefault()); addEventListener('selectstart', e => { if (!e.target.closest?.('input')) e.preventDefault(); });
 {
-  const B = [['chupacabras', 'Chupacabras', 'Vienen de a dos y corren agachados.'], ['polilla', 'Hombre Polilla', 'La luz lo llama.'], ['piegrande', 'Pie Grande', 'Lento, enorme, y tira piedras.'], ['dover', 'Demonio de Dover', 'No se mueve mientras lo miras.'], ['jersey', 'Diablo de Jersey', 'Entra por el techo.'], ['invunche', 'Invunche', 'Ninguna trampa lo sujeta.'], ['flatwoods', 'Monstruo de Flatwoods', 'Su niebla cruza las paredes.'], ['peuchen', 'Peuchén', 'No le sostengas la mirada.'], ['wendigo', 'Wendigo', 'Pide ayuda con voz humana.'], ['ultima', 'La décima noche', 'No está en ningún libro.']];
+  const B = [['chupacabras', 'Chupacabras', 'Vienen de a dos y corren agachados.'], ['polilla', 'Hombre Polilla', 'La luz lo llama.'], ['piegrande', 'Pie Grande', 'Lento, enorme, y tira piedras.'], ['dover', 'Demonio de Dover', 'No se mueve mientras lo miras.'], ['jersey', 'Diablo de Jersey', 'Entra por el techo.'], ['invunche', 'Invunche', 'Ninguna trampa lo sujeta.'], ['flatwoods', 'Monstruo de Flatwoods', 'Su niebla cruza las paredes.'], ['peuchen', 'Peuchén', 'No le sostengas la mirada.'], ['wendigo', 'Wendigo', 'Pide ayuda con voz humana.'], ['chonchon', 'Chonchón', 'Una cabeza que vuela con las orejas.'], ['cuero', 'El Cuero', 'Pasa por debajo de la puerta.'], ['llorona', 'La Llorona', 'Las paredes no la detienen.'], ['silbon', 'El Silbón', 'Si suena lejos, está al lado.'], ['mapinguari', 'Mapinguarí', 'Tiene otra boca en la barriga.'], ['rana', 'Hombre Rana', 'Son tres y saltan a la ventana.'], ['fresno', 'Caminante de Fresno', 'No hace ningún ruido.'], ['buho', 'Hombre Búho', 'Ataca cuando le das la espalda.'], ['gusano', 'Gusano de la Muerte', 'Viene por debajo del piso.'], ['cabra', 'Hombre Cabra', 'Embiste y derriba puertas.'], ['ultima', 'La décima noche', 'No está en ningún libro.']];
   document.getElementById('fila').innerHTML = B.map(([k, n, t]) => `<article><img src="${k}.jpg" alt="" loading="lazy"><h3>${n}</h3><p>${t}</p></article>`).join('');
   // El juego pesa más que esta página: se carga recién al tocar Jugar.
   const P = ['three.min.js', 'sonido.js', 'mundo.js', 'rostros.js', 'criaturas.js', 'sangre.js', 'config.js', 'cuenta.js', 'juego.js'], bs = [document.getElementById('jugar1'), document.getElementById('jugar2')];

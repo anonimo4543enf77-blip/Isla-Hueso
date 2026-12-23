@@ -3,7 +3,7 @@ const Sangre = (() => {
   const NG = 150, NM = 150, DUR = 440, col = { flatwoods: 0x3f5a2a, dueno: 0x6a4212 }, de = k => col[k] || 0x560806, cQ = new T.Color();
   const gg = new T.InstancedMesh(new T.IcosahedronGeometry(.032, 0), new T.MeshLambertMaterial({ color: 0xffffff }), NG), gm = (() => {
     const v = [0, 0, 0], n = [0, 1, 0], ix = []; for (let i = 0; i < 14; i++) { const a = i / 14 * PI * 2, r = .72 + hash(i, 4) * .5; v.push(cos(a) * r, 0, sin(a) * r); n.push(0, 1, 0); ix.push(0, (i + 1) % 14 + 1, i + 1); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); g.setIndex(ix);
-    return new T.InstancedMesh(g, new T.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: .88, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), NM);
+    return new T.InstancedMesh(g, new T.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: .88, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), NM);
   })();
   for (const m of [gg, gm]) { m.frustumCulled = false; escena.add(m); for (let i = 0; i < m.count; i++) { m.setMatrixAt(i, CERO); m.setColorAt(i, cQ.set(0)); } } gm.receiveShadow = true;
   let gotas = Array(NG).fill(null), manchas = Array(NM).fill(null), ig = 0, im = 0, cads = [], tick = 0;

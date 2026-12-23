@@ -70,6 +70,9 @@ const S = (() => {
     fuego(p) { soplo(600, .8, .6, p, 'lowpass', 150); },
     corazon(v) { tono(56, .13, v, 'sine', 38); tono(50, .13, v * .7, 'sine', 34, null, .2); },
     susurro(a) { for (let i = 0; i < 6; i++) soplo(1500 + Math.random() * 1600, .13, .13, { d: 3, a }, 'bandpass', 1800, i * .15 + Math.random() * .05); },
+    silbido(ang, v) { [262, 294, 330, 349, 392, 440, 494].forEach((f, i) => tono(f * 2, .34, .2 * v, 'sine', f * 2.03, { d: 1, a: ang }, i * .3)); }, // do a si: fuerte = lejos
+    tue(p) { for (const t of [0, .42]) { tono(980, .12, .16, 'triangle', 700, p, t); tono(620, .22, .14, 'triangle', 430, p, t + .1); } },
+    llanto(p) { for (let i = 0; i < 4; i++) tono(700 - i * 45, .75, .13, 'sine', 470 - i * 35, p, i * .8); soplo(1300, 3, .05, p, 'bandpass', 600); },
     llamado(p) { tono(520, .35, .12, 'triangle', 640, p); tono(640, .6, .12, 'triangle', 430, p, .4); },
     susto() { voz(420, 1.3, 1, null, 71, 2.2); voz(97, 1.4, 1, null, 33, 1.4); soplo(3000, 1, .8, null, 'bandpass', 600); },
     aviso() { tono(73, 2.4, .35, 'sawtooth', 55); tono(77.5, 2.4, .25, 'sawtooth', 57); soplo(400, 2, .15); },

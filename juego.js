@@ -73,6 +73,7 @@ const nuevo = () => ({ v: 1, orden: reparte(), noche: 1, t: 45, x: 17, z: 147, y
 // Las partidas viejas se completan con lo que falte, así que lo nuevo va en nuevo() con su valor inicial.
 // No cambiar CLAVE ni el orden en que se siembran árboles, matas, rocas y ramas: sus números están en las partidas.
 const VERSIONES = [
+  ['2.1', ['Escape abre el menú sin sacarte de pantalla completa en Chrome y Edge. En otros navegadores, usa la tecla P o entra con F11.', 'Si el navegador te saca igual, el primer clic en el menú te devuelve a pantalla completa.']],
   ['2.0', ['Si mueres, puedes revivir. Tus cosas quedan en una mochila donde caíste: la brújula y el mapa la marcan. Acércate y presiona E para recoger todo.', 'Siete trampas nuevas: foso con púas, charco de brea, espantapájaros, alambre de púas, tronco colgante, ballesta automática y mina.', 'Cinco mejoras nuevas para la cabaña: arcón, púas, saco de entrenamiento, botiquín y ahumador.', 'En el taller puedes fabricar una coraza de cuero y botas.', 'El salto está arreglado: ya no se corta ni da tirones, tampoco en subida.']],
   ['1.9', ['Las criaturas ya no atraviesan paredes, árboles ni el cerco: rodean, buscan la entrada o rompen lo que estorba. Las más grandes derriban árboles.', 'Prueban la puerta y las ventanas, cambian de lado si no pueden entrar, y las rápidas golpean y se apartan.', 'Los árboles cortados vuelven a crecer en cuatro días, y puedes saltar encima de los troncos cortados.', 'La tecla P abre y cierra la pausa sin sacarte de pantalla completa.', 'Al poner una trampa, X la cancela. En celular hay un botón.']],
   ['1.8', ['El juego va más fluido: ya no se congela al anochecer ni cuando aparece una criatura.', 'Suelo nuevo, más nítido. Los objetos, las huellas y la sangre quedan bien apoyados.', 'Cada criatura tiene su propia cantidad de vidas, de 1 a 20. Al golpearla ves cuántas le quedan, y el diario te lo dice antes.', 'Los textos ya no se marcan de azul al mantener presionado.']],
@@ -547,7 +548,9 @@ function clima(t, dt) {
 }
 
 // ---------- entrada ----------
-function captura() { document.activeElement?.blur?.(); if (TACTIL) return; try { const p = $('#c').requestPointerLock(); p && p.catch && p.catch(() => { }); } catch { } }
+function captura(n = 0) { // si el navegador aún está cambiando de tamaño rechaza tomar el ratón: se reintenta
+  document.activeElement?.blur?.(); if (TACTIL) return; const otra = () => n < 4 && setTimeout(() => modo === 'juego' && !fijo() && captura(n + 1), 450); try { const p = $('#c').requestPointerLock(); p && p.catch ? p.catch(otra) : otra(); } catch { otra(); }
+}
 function suelta() { for (const k in tec) tec[k] = false; if (document.pointerLockElement) document.exitPointerLock(); }
 const fijo = () => document.pointerLockElement === $('#c'); let arr = null;
 document.addEventListener('pointerlockchange', () => { desde = performance.now() + 150; sosp = null; mediaM = 0; arr = null; if (!fijo() && modo === 'juego' && !obra) pausa(); else if (!fijo() && modo === 'juego') { quitaObra(); pausa(); } });
@@ -652,18 +655,26 @@ function novedades() { // una vez por versión, apenas se llega a la portada con
   $('#portada').hidden = true; $('#nov').hidden = false; $('#nov').scrollTop = 0; $('#novOk').onclick = () => { op.vista = v; escribe(CLAVE_OP, op); $('#nov').hidden = true; $('#portada').hidden = false; };
 }
 const enTodo = () => !!(document.fullscreenElement || document.webkitFullscreenElement), puedeTodo = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+const porF11 = () => !enTodo() && matchMedia('(display-mode: fullscreen)').matches; // con F11 manda el navegador: Escape no la quita, pero tampoco se puede cambiar desde aquí
+// Chrome y Edge dejan que el juego reciba Escape en pantalla completa. Los que no lo permiten salen igual: ahí se vuelve a entrar con el primer clic.
+let escLibre = !!navigator.keyboard?.lock, volverTodo = false;
+async function tomaEsc() { try { await navigator.keyboard.lock(['Escape']); escLibre = true; } catch { escLibre = false; } }
 async function ponTodo() {
+  volverTodo = false; if (porF11()) return;
   const d = document.documentElement; try { await Promise.race([d.requestFullscreen ? d.requestFullscreen({ navigationUI: 'hide' }) : d.webkitRequestFullscreen(), new Promise(r => setTimeout(r, 1200))]); } catch { return; }
-  try { await navigator.keyboard?.lock?.(['Escape']); } catch { } // así Escape abre la pausa sin salir de pantalla completa
+  await tomaEsc();
   if (TACTIL) try { await screen.orientation.lock('landscape'); } catch { }
 }
+document.addEventListener('fullscreenchange', () => { if (enTodo()) { volverTodo = false; tomaEsc(); return; } volverTodo = !!op.todo && !TACTIL && modo !== 'portada'; if (volverTodo) { escLibre = false; if (modo === 'juego') pausa(); notaEsc(); } });
+addEventListener('click', () => { if (volverTodo && !enTodo() && op.todo) ponTodo(); }, true);
+const notaEsc = () => { $('#notaP2').innerHTML = escLibre || porF11() ? 'Con <b>Escape</b> o <b>P</b> abres este menú, y con <b>P</b> lo cierras.' : '<b>Tu navegador usa Escape para salir de pantalla completa.</b> Abre este menú con <b>P</b>, o pon la pantalla completa con <b>F11</b>: así Escape ya no te saca. Con un clic aquí vuelves a pantalla completa.'; };
 function quitaTodo() { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch { } }
 function ofrece(jugar) { // pregunta antes de entrar; donde no se puede o ya está puesta, entra directo
-  if (!puedeTodo() || enTodo()) return jugar(); $('#portada').hidden = true; $('#pc').hidden = false; const va = async si => { S.start(); $('#pc').hidden = true; op.todo = si ? 1 : 0; escribe(CLAVE_OP, op); if (si) await ponTodo(); jugar(); };
+  if (!puedeTodo() || enTodo() || porF11()) return jugar(); if (!escLibre && !TACTIL) $('#pc p').innerHTML = 'En este navegador es mejor apretar <b>F11</b> ahora y después «Jugar así»: de ese modo Escape abre el menú y no te saca de pantalla completa.'; $('#portada').hidden = true; $('#pc').hidden = false; const va = async si => { S.start(); $('#pc').hidden = true; op.todo = si ? 1 : 0; escribe(CLAVE_OP, op); if (si) await ponTodo(); jugar(); };
   $('#pcSi').onclick = () => va(true); $('#pcNo').onclick = () => va(false); $('#pcSi').focus();
 }
-const botonTodo = () => { $('#pcPausa').hidden = !puedeTodo(); $('#pcPausa').textContent = enTodo() ? 'Salir de pantalla completa' : 'Pantalla completa'; };
-$('#pcPausa').onclick = async () => { if (enTodo()) { op.todo = 0; quitaTodo(); } else { op.todo = 1; await ponTodo(); } escribe(CLAVE_OP, op); }; for (const e of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(e, () => setTimeout(botonTodo, 50));
+const botonTodo = () => { $('#pcPausa').hidden = !puedeTodo() || porF11(); notaEsc(); $('#pcPausa').textContent = enTodo() ? 'Salir de pantalla completa' : 'Pantalla completa'; };
+$('#pcPausa').onclick = async () => { if (enTodo()) { op.todo = 0; volverTodo = false; quitaTodo(); } else { op.todo = 1; await ponTodo(); } escribe(CLAVE_OP, op); }; for (const e of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(e, () => setTimeout(botonTodo, 50));
 function portada() { modo = 'portada'; silueta.visible = false; suelta(); E = copia ? completa(copia) : nuevo(); if (!copia) { E.lv.hogar = 1; E.lv.puerta = 1; E.hp.puerta = 100; } E.lena = 99; aplica(); quitaDecorado(); decor = cuerpo('wendigo'); decor.root.position.set(1.9, alt(1.9, 5.5), 5.5); decor.root.rotation.y = -.75; tocon.visible = false; escena.add(decor.root); $('#hud').hidden = true; $('#pausa').hidden = true; $('#negro').style.opacity = 0; document.body.classList.remove('tactil'); $('#portada').hidden = !Cuenta.lista; $('#cuenta').hidden = Cuenta.lista; $('#quien').hidden = !Cuenta.nombre; $('#quien span').textContent = `Juegas como ${Cuenta.nombre}`; $('#salirC').hidden = $('#borrarC').hidden = Cuenta.tipo !== 'firebase'; $('#continuar').hidden = !copia; if (copia) $('#continuar').textContent = `Continuar (día ${copia.noche})`; $('#nueva').textContent = 'Nueva partida'; delete $('#nueva').dataset.ok; armas.forEach(a => a.visible = false); manoL.visible = false; }
 function final() { modo = 'pausaBreve'; S.helice(); piensa('Escuchas un helicóptero.', 5); setTimeout(() => $('#negro').style.opacity = 1, 4500); setTimeout(() => { suelta(); $('#hud').hidden = true; pantalla('Te encontraron', `Sobreviviste diez noches. El piloto te ofrece una manta y no pregunta tu nombre. En el asiento 18A hay un diario abierto en la primera página, en blanco, y un lápiz.`, [['Quedarse en la isla (noches sin fin)', () => { entra(); piensa('El helicóptero se va. Las noches siguen.', 6); }], ['Portada', portada]]); }, 6500); }
 

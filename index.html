@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <title>Isla Hueso</title>
 <meta name="claude:search" content="Página de presentación con botón para jugar en el navegador, y el juego: terror y supervivencia en primera persona, en 3D y en español. Caes en una isla desconocida tras un accidente de avión, encuentras una cabaña, la mejoras, colocas trampas y resistes cada noche a un críptido distinto. Un solo jugador, cuenta con partida guardada, oscuro y con niebla. Survival horror, isla, criaturas, construcción.">
+<meta name="description" content="Tu avión cae en una isla que no sale en los mapas. Repara la cabaña, pon trampas y resiste: cada noche viene algo distinto. Gratis, en PC y celular.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Isla Hueso">
+<meta property="og:description" content="Tu avión cae en una isla que no sale en los mapas. Repara la cabaña, pon trampas y resiste: cada noche viene algo distinto. Gratis, en PC y celular.">
+<meta property="og:url" content="https://isla-hueso.onrender.com/">
+<meta property="og:image" content="https://isla-hueso.onrender.com/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c8382b">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:Titulo;src:url(titulo.woff2);font-weight:700}
@@ -92,7 +102,7 @@ p{margin:0}
 #cuenta h1{font-size:clamp(48px,8vw,96px)}#cuenta h2{font-size:38px}
 #fC{display:grid;gap:10px;width:min(360px,100%)}#fC label{display:grid;gap:3px;font-size:17px;color:var(--bruma)}
 #fC input{font:400 18px Texto,Georgia,serif;color:var(--hueso);background:rgba(11,19,17,.85);border:1px solid rgba(234,227,207,.4);padding:9px 12px;min-height:44px;width:100%;user-select:text;-webkit-user-select:text}#fC input:focus{outline:2px solid var(--hueso);outline-offset:1px}
-#fC button{text-align:left;padding-inline:0;min-height:40px}#fC .lleno{background:var(--hueso);color:var(--noche);text-align:center;min-height:46px}#fC .lleno:disabled{opacity:.6}
+#notaP{font-size:16px;line-height:1.35;color:var(--bruma)}#fC button{text-align:left;padding-inline:0;min-height:40px}#fC .lleno{background:var(--hueso);color:var(--noche);text-align:center;min-height:46px}#fC .lleno:disabled{opacity:.6}
 #msgC{min-height:28px;margin-top:10px;font-size:18px;color:var(--hueso);max-width:46ch}
 /* mochila */
 #panel{position:fixed;inset:0;background:rgba(9,16,14,.95);display:flex;flex-direction:column;padding:clamp(14px,3vw,36px);touch-action:auto}
@@ -184,11 +194,11 @@ p{margin:0}
 <div class="menu" id="cuenta">
   <h1>Isla Hueso</h1><h2>Crea tu cuenta</h2><p id="introC"></p>
   <form id="fC" hidden novalidate>
-    <label id="campoN">Nombre de superviviente<input id="cN" name="nombre" maxlength="24" autocomplete="nickname"></label>
-    <label id="campoE">Correo<input id="cE" name="correo" type="email" autocomplete="email"></label>
+    <label id="campoN">Nombre<input id="cN" name="username" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
     <label id="campoP">Contraseña<input id="cP" name="clave" type="password" autocomplete="new-password"></label>
+    <small id="notaP">Anótala: si la olvidas, no hay forma de recuperarla. No uses una que ya tengas en otro sitio.</small>
     <button id="okC" class="lleno">Crear cuenta</button>
-    <button type="button" id="otraC">Ya tengo cuenta</button><button type="button" id="olvidoC">Olvidé mi contraseña</button>
+    <button type="button" id="otraC">Ya tengo cuenta</button>
   </form>
   <div id="msgC" role="status"></div>
   <div class="fila"><button id="reintC" hidden>Reintentar</button><button id="aquiC" hidden>Jugar solo en este equipo</button></div>

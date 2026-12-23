@@ -1,10 +1,12 @@
 // Cuentas y guardado en la nube. Tres casos:
 //  claude   -> la página abierta en claude.ai: la identidad y los datos privados los da Claude
-//  firebase -> tu sitio público, con config.js completo: correo y contraseña
+//  firebase -> tu sitio público, con config.js completo: nombre y contraseña
 //  local    -> sin configurar o sin internet: solo este equipo
 const Cuenta = (() => {
   const N = window.NUBE || {}, KS = 'isla-hueso-sesion', tipo = window.claude?.use ? 'claude' : N.apiKey && N.projectId ? 'firebase' : 'local';
   const ls = { g(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, s(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { } } };
+  // Firebase pide un correo: se arma uno interno a partir del nombre. No existe ni recibe mensajes; solo hace único al nombre.
+  const llano = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, '_'), valido = n => /^[a-z0-9_-]{3,20}$/.test(llano(n)), interno = n => llano(n) + '@isla-hueso.onrender.com';
   const limite = (p, ms = 12000) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(Error('SIN_RED')), ms))]);
   let ses = null, doc = null, tk = null, vence = 0, pend = null, enCurso = false;
   async function pide(url, o = {}) { let r; try { r = await limite(fetch(url, o)); } catch { throw Error('SIN_RED'); } const j = await r.json().catch(() => ({})); if (!r.ok) { const e = Error((j.error?.message || j.error?.status || 'ERROR') + ''); e.http = r.status; throw e; } return j; }
@@ -24,9 +26,8 @@ const Cuenta = (() => {
       if (tipo === 'firebase') { ses = ls.g(KS); if (!ses) return null; try { const d = await lee(); if (d?.nombre) ses.nombre = d.nombre; return d || {}; } catch (e) { if (/TOKEN|USER_|INVALID/.test(e.message)) { ses = null; ls.s(KS, null); return null; } return { sinRed: true }; } }
       return null;
     },
-    async crea(nombre, correo, clave) { if (tipo === 'claude') { await escribeN({ nombre, json: '' }); ses = { uid: this.uid, nombre }; return null; } abre(await auth('signUp', { email: correo, password: clave, returnSecureToken: true }), nombre); await escribeN({ nombre, json: '' }).catch(() => { }); return null; },
-    async entra(correo, clave) { abre(await auth('signInWithPassword', { email: correo, password: clave, returnSecureToken: true })); try { const d = await lee(); if (d?.nombre) { ses.nombre = d.nombre; ls.s(KS, ses); } return d; } catch { return { sinRed: true }; } },
-    recupera: correo => auth('sendOobCode', { requestType: 'PASSWORD_RESET', email: correo }),
+    valido, async crea(nombre, clave) { if (tipo === 'claude') { await escribeN({ nombre, json: '' }); ses = { uid: this.uid, nombre }; return null; } abre(await auth('signUp', { email: interno(nombre), password: clave, returnSecureToken: true }), nombre); await escribeN({ nombre, json: '' }).catch(() => { }); return null; },
+    async entra(nombre, clave) { abre(await auth('signInWithPassword', { email: interno(nombre), password: clave, returnSecureToken: true }), nombre); try { const d = await lee(); if (d?.nombre) { ses.nombre = d.nombre; ls.s(KS, ses); } return d; } catch { return { sinRed: true }; } },
     soloAqui() { ses = { uid: 'local', nombre: '' }; },
     sale() { ses = null; tk = null; pend = null; ls.s(KS, null); },
     async borra() { const h = { Authorization: 'Bearer ' + await token() }; await pide(url(), { method: 'DELETE', headers: h }); await auth('delete', { idToken: tk }); ls.s(this.clave, null); this.sale(); },

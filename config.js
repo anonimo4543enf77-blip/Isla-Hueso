@@ -1,6 +1,6 @@
-// Cuentas del sitio público. Pega aquí los dos datos de tu proyecto de Firebase
-// (Configuración del proyecto > General). No son secretos: lo que protege las partidas son las reglas.
+// Conexión con Firebase, donde se guardan las cuentas y partidas.
+// Estos dos datos son públicos por diseño: lo que protege las partidas son las reglas de Firestore.
 window.NUBE = {
-  apiKey: '',
-  projectId: ''
+  apiKey: 'AIzaSyB-PWM9LYx2Xwi9U97mcCbeYJMQXtUmUx0',
+  projectId: 'isla-hueso'
 };

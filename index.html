@@ -117,7 +117,7 @@ p{margin:0}
 </head>
 <body>
 <style>
-#inicio .cartel{position:relative;min-height:min(100vh,860px);min-height:min(100svh,860px);display:flex;flex-direction:column;justify-content:flex-end;padding:max(5vw,20px);background:#070d0f url(img/cabana.jpg) 62% center/cover}
+#inicio .cartel{position:relative;min-height:min(100vh,860px);min-height:min(100svh,860px);display:flex;flex-direction:column;justify-content:flex-end;padding:max(5vw,20px);background:#070d0f url(cabana.jpg) 62% center/cover}
 #inicio .cartel::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b1311 2%,rgba(11,19,17,.55) 45%,transparent 75%)}
 #inicio .cartel>*{position:relative}
 #inicio h1{font-size:clamp(64px,13vw,150px);line-height:.85}
@@ -143,8 +143,8 @@ p{margin:0}
     <small>Gratis, sin descargas. Funciona en computador y celular. Adentro creas tu cuenta para guardar la partida. Tiene sustos, sangre e imágenes perturbadoras.</small>
   </section>
   <section class="par">
-    <figure><img src="img/dia.jpg" alt="La playa de día con los restos del avión" loading="lazy"><figcaption><h2>De día, prepárate</h2><p>Revisa las maletas, tala, junta chatarra y busca comida. Mejora puerta, ventanas, techo y paredes, levanta un cerco y coloca trampas. El diario de la mesa te dice qué viene esta noche.</p></figcaption></figure>
-    <figure><img src="img/noche.jpg" alt="El Wendigo de noche frente a la cabaña rodeada de trampas" loading="lazy"><figcaption><h2>De noche, resiste</h2><p>Algo distinto sale del bosque cada noche y sabe dónde duermes. Repara mientras golpea, pelea si entra y aguanta hasta que amanezca. Son diez noches hasta el rescate, si arreglas la radio.</p></figcaption></figure>
+    <figure><img src="dia.jpg" alt="La playa de día con los restos del avión" loading="lazy"><figcaption><h2>De día, prepárate</h2><p>Revisa las maletas, tala, junta chatarra y busca comida. Mejora puerta, ventanas, techo y paredes, levanta un cerco y coloca trampas. El diario de la mesa te dice qué viene esta noche.</p></figcaption></figure>
+    <figure><img src="noche.jpg" alt="El Wendigo de noche frente a la cabaña rodeada de trampas" loading="lazy"><figcaption><h2>De noche, resiste</h2><p>Algo distinto sale del bosque cada noche y sabe dónde duermes. Repara mientras golpea, pelea si entra y aguanta hasta que amanezca. Son diez noches hasta el rescate, si arreglas la radio.</p></figcaption></figure>
   </section>
   <section id="bichos"><h2>Lo que vive en la isla</h2><p>Críptidos y criaturas de leyenda. A cada uno se le gana de otra manera, y lo que te salvó anoche puede llamar al siguiente.</p><div id="fila" tabindex="0" role="region" aria-label="Criaturas"></div></section>
   <section id="como"><h2>Cómo se juega</h2>
@@ -217,13 +217,13 @@ p{margin:0}
 <script>
 {
   const B = [['chupacabras', 'Chupacabras', 'Vienen de a dos y corren agachados.'], ['polilla', 'Hombre Polilla', 'La luz lo llama.'], ['piegrande', 'Pie Grande', 'Lento, enorme, y tira piedras.'], ['dover', 'Demonio de Dover', 'No se mueve mientras lo miras.'], ['jersey', 'Diablo de Jersey', 'Entra por el techo.'], ['invunche', 'Invunche', 'Ninguna trampa lo sujeta.'], ['flatwoods', 'Monstruo de Flatwoods', 'Su niebla cruza las paredes.'], ['peuchen', 'Peuchén', 'No le sostengas la mirada.'], ['wendigo', 'Wendigo', 'Pide ayuda con voz humana.'], ['ultima', 'La décima noche', 'No está en ningún libro.']];
-  document.getElementById('fila').innerHTML = B.map(([k, n, t]) => `<article><img src="img/${k}.jpg" alt="" loading="lazy"><h3>${n}</h3><p>${t}</p></article>`).join('');
+  document.getElementById('fila').innerHTML = B.map(([k, n, t]) => `<article><img src="${k}.jpg" alt="" loading="lazy"><h3>${n}</h3><p>${t}</p></article>`).join('');
   // El juego pesa más que esta página: se carga recién al tocar Jugar.
   const P = ['three.min.js', 'sonido.js', 'mundo.js', 'rostros.js', 'criaturas.js', 'sangre.js', 'config.js', 'cuenta.js', 'juego.js'], bs = [document.getElementById('jugar1'), document.getElementById('jugar2')];
   const carga = u => new Promise((si, no) => { const s = document.createElement('script'); s.src = u; s.onload = si; s.onerror = () => { s.remove(); no(); }; document.body.append(s); }), respira = () => new Promise(r => setTimeout(r, 30));
   let hecho = 0, ocupado = false;
   const jugar = async () => {
-    if (ocupado) return; ocupado = true; bs.forEach(b => b.disabled = true);
+    if (ocupado) return; const g = document.createElement('canvas'); if (!(g.getContext('webgl2') || g.getContext('webgl'))) { bs.forEach(b => b.textContent = 'Este navegador no tiene gráficos 3D activados'); return; } ocupado = true; bs.forEach(b => b.disabled = true);
     try { while (hecho < P.length) { bs.forEach(b => b.textContent = `Cargando la isla, ${Math.round(hecho / P.length * 100)} %`); await respira(); if (hecho === P.length - 1) { document.body.classList.add('jugando'); document.getElementById('inicio').hidden = true; document.getElementById('juego').hidden = false; scrollTo(0, 0); } await carga(P[hecho]); hecho++; } }
     catch { document.body.classList.remove('jugando'); document.getElementById('inicio').hidden = false; document.getElementById('juego').hidden = true; bs.forEach(b => { b.disabled = false; b.textContent = 'No cargó. Intentar otra vez'; }); ocupado = false; }
   };
